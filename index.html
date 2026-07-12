@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit Klaten — Pesona Wisata Jawa Tengah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { manrope: ['Manrope', 'sans-serif'] },
+          colors: {
+            klaten: { 50:'#f0f5f1', 100:'#d9e8dc', 200:'#b3d1b9', 300:'#8dba95', 400:'#64906E', 500:'#4a6e50', 600:'#3a5740', 700:'#2b4030', 800:'#1c2a20', 900:'#0e1510' },
+            gold: { 400:'#D4AF37', 500:'#C5A028' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Manrope', sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    /* Liquid Glass Core */
+    .liquid-glass {
+      background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.15) 100%);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.1);
+    }
+    .liquid-glass-strong {
+      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.3) 100%);
+      backdrop-filter: blur(40px) saturate(200%);
+      -webkit-backdrop-filter: blur(40px) saturate(200%);
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.1), inset 0 2px 0 rgba(255,255,255,0.6), inset 0 -1px 0 rgba(255,255,255,0.15);
+    }
+    .liquid-glass-dark {
+      background: linear-gradient(135deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.25) 100%);
+      backdrop-filter: blur(30px) saturate(150%);
+      -webkit-backdrop-filter: blur(30px) saturate(150%);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+    .liquid-glass-color {
+      background: linear-gradient(135deg, rgba(100,144,110,0.3) 0%, rgba(100,144,110,0.08) 50%, rgba(100,144,110,0.2) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(100,144,110,0.3);
+      box-shadow: 0 8px 32px rgba(100,144,110,0.1), inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    /* Animated liquid border */
+    .liquid-border {
+      position: relative;
+      overflow: hidden;
+    }
+    .liquid-border::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(from 0deg, #64906E, #D4AF37, #64906E, transparent, #64906E);
+      border-radius: inherit;
+      animation: rotateBorder 6s linear infinite;
+      z-index: -1;
+      opacity: 0.6;
+    }
+    .liquid-border::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      background: inherit;
+      border-radius: inherit;
+      z-index: -1;
+    }
+
+    @keyframes rotateBorder {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Float animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-15px) rotate(2deg); }
+      66% { transform: translateY(-8px) rotate(-1deg); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(-10px) rotate(-2deg); }
+      50% { transform: translateY(10px) rotate(2deg); }
+    }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-float-slow { animation: floatSlow 8s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 7s ease-in-out infinite; }
+
+    /* Blob animation */
+    @keyframes blob {
+      0%, 100% { border-radius: 60% 40% 30% 70%/60% 30% 70% 40%; }
+      25% { border-radius: 30% 60% 70% 40%/50% 60% 30% 60%; }
+      50% { border-radius: 50% 60% 30% 60%/30% 60% 70% 40%; }
+      75% { border-radius: 60% 40% 60% 30%/40% 50% 60% 50%; }
+    }
+    .animate-blob { animation: blob 10s ease-in-out infinite; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .text-shimmer {
+      background: linear-gradient(90deg, #64906E 0%, #D4AF37 25%, #64906E 50%, #8dba95 75%, #64906E 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee { animation: marquee 30s linear infinite; }
+
+    /* Pulse glow */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(100,144,110,0.3); }
+      50% { box-shadow: 0 0 40px rgba(100,144,110,0.6); }
+    }
+    .animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+    /* Ripple */
+    @keyframes ripple {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f0f5f1; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #64906E, #4a6e50); border-radius: 10px; }
+
+    /* Noise */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Counter */
+    .counter { font-variant-numeric: tabular-nums; }
+
+    /* Card hover lift */
+    .card-hover {
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(100,144,110,0.25);
+    }
+
+    /* Gallery lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0,0,0,0.9);
+      backdrop-filter: blur(20px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      z-index: 10001;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Accordion */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-content.open { max-height: 500px; }
+
+    /* Tab */
+    .tab-indicator {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Weather icon bounce */
+    @keyframes weatherBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* Search modal */
+    .search-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 15vh;
+    }
+    .search-modal.show { display: flex; }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 9997;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+      display: none;
+    }
+    .mobile-menu.show { display: block; }
+
+    /* Progress bar */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #64906E, #D4AF37);
+      z-index: 10002;
+      transition: width 0.1s linear;
+    }
+
+    /* Dark mode */
+    .dark body { background: #0e1510; color: #f0f5f1; }
+    .dark .liquid-glass {
+      background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.05) 100%);
+      border-color: rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body class="bg-[#F4F4F5] font-manrope text-[#171717] overflow-x-hidden">
+
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Reading Progress -->
+  <div class="reading-progress" id="progressBar" style="width:0%"></div>
+
+  <!-- Floating Decorative Blobs -->
+  <div class="fixed top-20 -left-32 w-96 h-96 bg-klaten-400/10 rounded-full blur-3xl animate-blob pointer-events-none z-0"></div>
+  <div class="fixed top-1/2 -right-40 w-[500px] h-[500px] bg-gold-400/8 rounded-full blur-3xl animate-blob pointer-events-none z-0" style="animation-delay:-3s"></div>
+  <div class="fixed bottom-20 left-1/4 w-80 h-80 bg-klaten-300/10 rounded-full blur-3xl animate-blob pointer-events-none z-0" style="animation-delay:-7s"></div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="fixed top-0 left-0 right-0 z-[1000] transition-all duration-500" id="navbar">
+    <div class="max-w-[1500px] mx-auto px-4 md:px-8 py-3">
+      <div class="liquid-glass-strong rounded-2xl px-6 py-3 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-klaten-400 to-klaten-600 flex items-center justify-center shadow-lg">
+            <i data-lucide="mountain" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <span class="font-bold text-lg tracking-tight text-klaten-700">Visit</span>
+            <span class="font-bold text-lg tracking-tight text-gold-500">Klaten</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center gap-1">
+          <a href="#destinasi" class="px-4 py-2 rounded-xl text-sm font-medium text-[#404040] hover:text-klaten-700 hover:bg-klaten-400/10 transition-all duration-300">Destinasi</a>
+          <a href="#budaya" class="px-4 py-2 rounded-xl text-sm font-medium text-[#404040] hover:text-klaten-700 hover:bg-klaten-400/10 transition-all duration-300">Budaya</a>
+          <a href="#kuliner" class="px-4 py-2 rounded-xl text-sm font-medium text-[#404040] hover:text-klaten-700 hover:bg-klaten-400/10 transition-all duration-300">Kuliner</a>
+          <a href="#galeri" class="px-4 py-2 rounded-xl text-sm font-medium text-[#404040] hover:text-klaten-700 hover:bg-klaten-400/10 transition-all duration-300">Galeri</a>
+          <a href="#acara" class="px-4 py-2 rounded-xl text-sm font-medium text-[#404040] hover:text-klaten-700 hover:bg-klaten-400/10 transition-all duration-300">Acara</a>
+          <a href="#tips" class="px-4 py-2 rounded-xl text-sm font-medium text-[#404040] hover:text-klaten-700 hover:bg-klaten-400/10 transition-all duration-300">Tips</a>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3">
+          <button onclick="openSearch()" class="w-10 h-10 rounded-xl liquid-glass flex items-center justify-center hover:scale-105 transition-transform">
+            <i data-lucide="search" class="w-4 h-4 text-[#525252]"></i>
+          </button>
+          <button onclick="toggleDark()" class="w-10 h-10 rounded-xl liquid-glass flex items-center justify-center hover:scale-105 transition-transform" id="darkBtn">
+            <i data-lucide="moon" class="w-4 h-4 text-[#525252]" id="darkIcon"></i>
+          </button>
+          <button class="hidden md:flex items-center gap-2 bg-gradient-to-r from-klaten-400 to-klaten-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl hover:shadow-lg hover:shadow-klaten-400/30 transition-all duration-300 hover:-translate-y-0.5">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            Rencana Perjalanan
+          </button>
+          <button onclick="toggleMobile()" class="lg:hidden w-10 h-10 rounded-xl liquid-glass flex items-center justify-center">
+            <i data-lucide="menu" class="w-5 h-5 text-[#525252]" id="menuIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="liquid-glass-strong h-full pt-24 px-6">
+      <button onclick="toggleMobile()" class="absolute top-6 right-6 w-10 h-10 rounded-xl liquid-glass flex items-center justify-center">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="flex flex-col gap-2">
+        <a href="#destinasi" onclick="toggleMobile()" class="px-5 py-4 rounded-2xl text-lg font-medium hover:bg-klaten-400/10 transition-all">🏔️ Destinasi</a>
+        <a href="#budaya" onclick="toggleMobile()" class="px-5 py-4 rounded-2xl text-lg font-medium hover:bg-klaten-400/10 transition-all">🎭 Budaya</a>
+        <a href="#kuliner" onclick="toggleMobile()" class="px-5 py-4 rounded-2xl text-lg font-medium hover:bg-klaten-400/10 transition-all">🍜 Kuliner</a>
+        <a href="#galeri" onclick="toggleMobile()" class="px-5 py-4 rounded-2xl text-lg font-medium hover:bg-klaten-400/10 transition-all">📸 Galeri</a>
+        <a href="#acara" onclick="toggleMobile()" class="px-5 py-4 rounded-2xl text-lg font-medium hover:bg-klaten-400/10 transition-all">🎉 Acara</a>
+        <a href="#tips" onclick="toggleMobile()" class="px-5 py-4 rounded-2xl text-lg font-medium hover:bg-klaten-400/10 transition-all">💡 Tips</a>
+        <button class="mt-4 bg-gradient-to-r from-klaten-400 to-klaten-600 text-white font-semibold px-5 py-4 rounded-2xl">
+          Rencana Perjalanan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="searchModal">
+    <div class="w-full max-w-2xl mx-4">
+      <div class="liquid-glass-strong rounded-3xl p-6">
+        <div class="flex items-center gap-4 mb-4">
+          <i data-lucide="search" class="w-6 h-6 text-klaten-400"></i>
+          <input type="text" id="searchInput" placeholder="Cari destinasi, kuliner, acara..." class="flex-1 bg-transparent text-xl font-medium outline-none placeholder:text-[#525252]/50">
+          <button onclick="closeSearch()" class="w-10 h-10 rounded-xl liquid-glass flex items-center justify-center">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="h-px bg-gradient-to-r from-transparent via-klaten-400/30 to-transparent mb-4"></div>
+        <div id="searchResults" class="space-y-2 max-h-80 overflow-y-auto">
+          <p class="text-sm text-[#525252] py-4 text-center">Ketik untuk mulai mencari...</p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="text-xs text-[#525252]">Populer:</span>
+          <button onclick="document.getElementById('searchInput').value='Umbul Ponggok';handleSearch()" class="text-xs px-3 py-1 rounded-full liquid-glass hover:bg-klaten-400/20 transition">Umbul Ponggok</button>
+          <button onclick="document.getElementById('searchInput').value='Candi Prambanan';handleSearch()" class="text-xs px-3 py-1 rounded-full liquid-glass hover:bg-klaten-400/20 transition">Candi Prambanan</button>
+          <button onclick="document.getElementById('searchInput').value='Sate Klaten';handleSearch()" class="text-xs px-3 py-1 rounded-full liquid-glass hover:bg-klaten-400/20 transition">Sate Klaten</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <!-- Hero BG -->
+    <div class="absolute inset-0">
+      <img src="https://picsum.photos/seed/klaten-prambanan-temple/1920/1080.jpg" alt="Klaten" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-[#F4F4F5]"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent"></div>
+    </div>
+
+    <!-- Floating Glass Elements on Hero -->
+    <div class="absolute top-32 right-20 hidden xl:block animate-float">
+      <div class="liquid-glass rounded-2xl p-4 shadow-2xl">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-klaten-400/20 flex items-center justify-center">
+            <i data-lucide="thermometer-sun" class="w-5 h-5 text-klaten-400"></i>
+          </div>
+          <div>
+            <p class="text-xs text-[#525252]">Cuaca Klaten</p>
+            <p class="font-bold text-lg text-klaten-700">28°C</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-48 right-40 hidden xl:block animate-float-reverse" style="animation-delay:-2s">
+      <div class="liquid-glass rounded-2xl p-4 shadow-2xl">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gold-400/20 flex items-center justify-center">
+            <i data-lucide="star" class="w-5 h-5 text-gold-500"></i>
+          </div>
+          <div>
+            <p class="text-xs text-[#525252]">Rating</p>
+            <p class="font-bold text-lg text-klaten-700">4.8/5</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute top-1/2 left-16 hidden xl:block animate-float-slow" style="animation-delay:-4s">
+      <div class="liquid-glass rounded-2xl p-4 shadow-2xl">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-klaten-400/20 flex items-center justify-center">
+            <i data-lucide="users" class="w-5 h-5 text-klaten-400"></i>
+          </div>
+          <div>
+            <p class="text-xs text-[#525252]">Pengunjung/tahun</p>
+            <p class="font-bold text-lg text-klaten-700">2.5M+</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-[1500px] mx-auto px-4 md:px-8 pt-32 pb-20">
+      <div class="max-w-3xl">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 liquid-glass rounded-full px-5 py-2 mb-8 animate-float">
+          <span class="w-2 h-2 rounded-full bg-klaten-400 animate-pulse"></span>
+          <span class="text-xs font-bold tracking-widest uppercase text-klaten-700">Jawa Tengah, Indonesia</span>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] tracking-tighter mb-6">
+          <span class="text-white drop-shadow-lg">Pesona</span><br>
+          <span class="text-shimmer">Klaten</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-white/80 font-light leading-relaxed max-w-xl mb-10 drop-shadow">
+          Temukan keindahan alam, warisan budaya, dan cita rasa kuliner yang tak terlupakan di jantung Jawa Tengah.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="#destinasi" class="inline-flex items-center gap-2 bg-gradient-to-r from-klaten-400 to-klaten-600 text-white font-semibold px-8 py-4 rounded-2xl hover:shadow-xl hover:shadow-klaten-400/40 transition-all duration-300 hover:-translate-y-1">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+            Jelajahi Sekarang
+          </a>
+          <button onclick="openVideo()" class="inline-flex items-center gap-2 liquid-glass-dark text-white font-semibold px-8 py-4 rounded-2xl hover:bg-white/20 transition-all duration-300 hover:-translate-y-1">
+            <i data-lucide="play-circle" class="w-5 h-5"></i>
+            Tonton Video
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="mt-16 liquid-glass rounded-3xl p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="text-center">
+          <p class="text-3xl md:text-4xl font-bold text-klaten-700 counter" data-target="150">0</p>
+          <p class="text-sm text-[#525252] mt-1">Destinasi Wisata</p>
+        </div>
+        <div class="text-center">
+          <p class="text-3xl md:text-4xl font-bold text-klaten-700 counter" data-target="28">0</p>
+          <p class="text-sm text-[#525252] mt-1">Candi Bersejarah</p>
+        </div>
+        <div class="text-center">
+          <p class="text-3xl md:text-4xl font-bold text-klaten-700 counter" data-target="45">0</p>
+          <p class="text-sm text-[#525252] mt-1">Kuliner Khas</p>
+        </div>
+        <div class="text-center">
+          <p class="text-3xl md:text-4xl font-bold text-klaten-700 counter" data-target="12">0</p>
+          <p class="text-sm text-[#525252] mt-1">Festival Tahunan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MARQUEE ========== -->
+  <div class="py-6 bg-gradient-to-r from-klaten-400 via-klaten-500 to-klaten-600 overflow-hidden">
+    <div class="animate-marquee flex items-center gap-8 whitespace-nowrap">
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🏔️ UMBUL PONGGOK</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🏛️ CANDI PRAMBANAN</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🍜 SATE KLATEN</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🎭 CANDI PLAOSAN</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🌊 UMBUL MANTEN</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🛕 CANDI SEWU</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🌿 BUKIT SROWOLAN</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🏔️ UMBUL PONGGOK</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🏛️ CANDI PRAMBANAN</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🍜 SATE KLATEN</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🎭 CANDI PLAOSAN</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🌊 UMBUL MANTEN</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🛕 CANDI SEWU</span>
+      <span class="text-white/40">✦</span>
+      <span class="text-white/90 font-semibold text-sm tracking-wider">🌿 BUKIT SROWOLAN</span>
+    </div>
+  </div>
+
+  <!-- ========== DESTINASI ========== -->
+  <section id="destinasi" class="py-20 md:py-28 relative">
+    <div class="max-w-[1500px] mx-auto px-4 md:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 liquid-glass-color rounded-full px-5 py-2 mb-6">
+          <i data-lucide="map" class="w-4 h-4 text-klaten-600"></i>
+          <span class="text-xs font-bold tracking-widest uppercase text-klaten-700">Destinasi Unggulan</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          Jelajahi <span class="text-klaten-400">Keindahan</span> Klaten
+        </h2>
+        <p class="text-[#525252] text-lg max-w-2xl mx-auto">Dari candi bersejarah hingga kolam alami yang memukau, Klaten menyimpan segudang pesona</p>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+        <button onclick="filterDest('all')" class="filter-btn active-filter px-6 py-3 rounded-2xl text-sm font-semibold transition-all duration-300 liquid-glass" data-cat="all">
+          <span class="flex items-center gap-2">🌍 Semua</span>
+        </button>
+        <button onclick="filterDest('alam')" class="filter-btn px-6 py-3 rounded-2xl text-sm font-semibold transition-all duration-300 liquid-glass" data-cat="alam">
+          <span class="flex items-center gap-2">🌿 Alam</span>
+        </button>
+        <button onclick="filterDest('sejarah')" class="filter-btn px-6 py-3 rounded-2xl text-sm font-semibold transition-all duration-300 liquid-glass" data-cat="sejarah">
+          <span class="flex items-center gap-2">🏛️ Sejarah</span>
+        </button>
+        <button onclick="filterDest('air')" class="filter-btn px-6 py-3 rounded-2xl text-sm font-semibold transition-all duration-300 liquid-glass" data-cat="air">
+          <span class="flex items-center gap-2">🌊 Wisata Air</span>
+        </button>
+        <button onclick="filterDest('desa')" class="filter-btn px-6 py-3 rounded-2xl text-sm font-semibold transition-all duration-300 liquid-glass" data-cat="desa">
+          <span class="flex items-center gap-2">🏡 Desa Wisata</span>
+        </button>
+      </div>
+
+      <!-- Destination Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="destGrid">
+
+        <!-- Card 1 -->
+        <div class="dest-card card-hover liquid-glass rounded-3xl overflow-hidden group" data-category="air">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="ambul.jpg" alt="Umbul Ponggok" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 liquid-glass rounded-full px-3 py-1">
+              <span class="text-xs font-bold text-white">🌊 Wisata Air</span>
+            </div>
+            <div class="absolute top-4 right-4 liquid-glass-dark rounded-full px-3 py-1 flex items-center gap-1">
+              <i data-lucide="star" class="w-3 h-3 text-gold-400 fill-gold-400"></i>
+              <span class="text-xs font-bold text-white">4.8</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-xl font-bold text-white mb-1">Umbul Ponggok</h3>
+              <p class="text-sm text-white/80 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> Polokarto, Klaten</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-[#525252] mb-4 line-clamp-2">Kolam alami dengan air jernih kebiruan yang berasal dari mata air pegunungan. Spot snorkeling terbaik di Jawa Tengah!</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="ticket" class="w-4 h-4 text-klaten-400"></i>
+                <span class="text-sm font-semibold text-klaten-700">Rp 10.000</span>
+              </div>
+              <button onclick="showToast('Umbul Ponggok ditambahkan ke rencana!')" class="text-xs font-semibold text-klaten-400 hover:text-klaten-600 flex items-center gap-1 transition-colors">
+                Tambah Rencana <i data-lucide="plus-circle" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="dest-card card-hover liquid-glass rounded-3xl overflow-hidden group" data-category="sejarah">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="brambanan.jpg" alt="Candi Prambanan" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 liquid-glass rounded-full px-3 py-1">
+              <span class="text-xs font-bold text-white">🏛️ Sejarah</span>
+            </div>
+            <div class="absolute top-4 right-4 liquid-glass-dark rounded-full px-3 py-1 flex items-center gap-1">
+              <i data-lucide="star" class="w-3 h-3 text-gold-400 fill-gold-400"></i>
+              <span class="text-xs font-bold text-white">4.9</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-xl font-bold text-white mb-1">Candi Prambanan</h3>
+              <p class="text-sm text-white/80 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> Prambanan, Klaten</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-[#525252] mb-4 line-clamp-2">Candi Hindu terbesar di Indonesia dan warisan dunia UNESCO. Keagungan arsitektur abad ke-9 yang memukau.</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="ticket" class="w-4 h-4 text-klaten-400"></i>
+                <span class="text-sm font-semibold text-klaten-700">Rp 50.000</span>
+              </div>
+              <button onclick="showToast('Candi Prambanan ditambahkan ke rencana!')" class="text-xs font-semibold text-klaten-400 hover:text-klaten-600 flex items-center gap-1 transition-colors">
+                Tambah Rencana <i data-lucide="plus-circle" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="dest-card card-hover liquid-glass rounded-3xl overflow-hidden group" data-category="air">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="umbul manten.jpg" alt="Umbul Manten" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 liquid-glass rounded-full px-3 py-1">
+              <span class="text-xs font-bold text-white">🌊 Wisata Air</span>
+            </div>
+            <div class="absolute top-4 right-4 liquid-glass-dark rounded-full px-3 py-1 flex items-center gap-1">
+              <i data-lucide="star" class="w-3 h-3 text-gold-400 fill-gold-400"></i>
+              <span class="text-xs font-bold text-white">4.6</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-xl font-bold text-white mb-1">Umbul Manten</h3>
+              <p class="text-sm text-white/80 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> Manisrenggo, Klaten</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-[#525252] mb-4 line-clamp-2">Pemandian alami bersejarah yang dikelilingi pepohonan rindang. Air yang jernih dan sejuk memanjakan pengunjung.</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="ticket" class="w-4 h-4 text-klaten-400"></i>
+                <span class="text-sm font-semibold text-klaten-700">Rp 5.000</span>
+              </div>
+              <button onclick="showToast('Umbul Manten ditambahkan ke rencana!')" class="text-xs font-semibold text-klaten-400 hover:text-klaten-600 flex items-center gap-1 transition-colors">
+                Tambah Rencana <i data-lucide="plus-circle" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="dest-card card-hover liquid-glass rounded-3xl overflow-hidden group" data-category="sejarah">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="candi sewu.jpg" alt="Candi Sewu" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 liquid-glass rounded-full px-3 py-1">
+              <span class="text-xs font-bold text-white">🏛️ Sejarah</span>
+            </div>
+            <div class="absolute top-4 right-4 liquid-glass-dark rounded-full px-3 py-1 flex items-center gap-1">
+              <i data-lucide="star" class="w-3 h-3 text-gold-400 fill-gold-400"></i>
+              <span class="text-xs font-bold text-white">4.7</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-xl font-bold text-white mb-1">Candi Sewu</h3>
+              <p class="text-sm text-white/80 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> Prambanan, Klaten</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-[#525252] mb-4 line-clamp-2">Kompleks candi Buddha terbesar kedua di Indonesia dengan 249 bangunan candi. Keajaiban arsitektur abad ke-8.</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="ticket" class="w-4 h-4 text-klaten-400"></i>
+                <span class="text-sm font-semibold text-klaten-700">Rp 30.000</span>
+              </div>
+              <button onclick="showToast('Candi Sewu ditambahkan ke rencana!')" class="text-xs font-semibold text-klaten-400 hover:text-klaten-600 flex items-center gap-1 transition-colors">
+                Tambah Rencana <i data-lucide="plus-circle" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="dest-card card-hover liquid-glass rounded-3xl overflow-hidden group" data-category="alam">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="https://picsum.photos/seed/bukit-srowolan-green/800/600.jpg" alt="Bukit Srowolan" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 liquid-glass rounded-full px-3 py-1">
+              <span class="text-xs font-bold text-white">🌿 Alam</span>
+            </div>
+            <div class="absolute top-4 right-4 liquid-glass-dark rounded-full px-3 py-1 flex items-center gap-1">
+              <i data-lucide="star" class="w-3 h-3 text-gold-400 fill-gold-400"></i>
+              <span class="text-xs font-bold text-white">4.5</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-xl font-bold text-white mb-1">Bukit Srowolan</h3>
+              <p class="text-sm text-white/80 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> Prambanan, Klaten</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-[#525252] mb-4 line-clamp-2">Bukit dengan pemandangan Candi Prambanan yang menakjubkan. Spot sunrise terbaik di Klaten!</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="ticket" class="w-4 h-4 text-klaten-400"></i>
+                <span class="text-sm font-semibold text-klaten-700">Rp 5.000</span>
+              </div>
+              <button onclick="showToast('Bukit Srowolan ditambahkan ke rencana!')" class="text-xs font-semibold text-klaten-400 hover:text-klaten-600 flex items-center gap-1 transition-colors">
+                Tambah Rencana <i data-lucide="plus-circle" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="dest-card card-hover liquid-glass rounded-3xl overflow-hidden group" data-category="desa">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="wisata batur.jpg" alt="Desa Wisata Batur" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 liquid-glass rounded-full px-3 py-1">
+              <span class="text-xs font-bold text-white">🏡 Desa Wisata</span>
+            </div>
+            <div class="absolute top-4 right-4 liquid-glass-dark rounded-full px-3 py-1 flex items-center gap-1">
+              <i data-lucide="star" class="w-3 h-3 text-gold-400 fill-gold-400"></i>
+              <span class="text-xs font-bold text-white">4.7</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <h3 class="text-xl font-bold text-white mb-1">Desa Wisata Batur</h3>
+              <p class="text-sm text-white/80 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> Wedi, Klaten</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-[#525252] mb-4 line-clamp-2">Nikmati kehidupan pedesaan autentik dengan homestay, kerajinan tangan, dan pertanian organik.</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="ticket" class="w-4 h-4 text-klaten-400"></i>
+                <span class="text-sm font-semibold text-klaten-700">Gratis</span>
+              </div>
+              <button onclick="showToast('Desa Wisata Batur ditambahkan ke rencana!')" class="text-xs font-semibold text-klaten-400 hover:text-klaten-600 flex items-center gap-1 transition-colors">
+                Tambah Rencana <i data-lucide="plus-circle" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Load More -->
+      <div class="text-center mt-12 reveal">
+        <button onclick="showToast('Semua destinasi telah ditampilkan!')" class="inline-flex items-center gap-2 liquid-glass px-8 py-4 rounded-2xl font-semibold text-klaten-700 hover:bg-klaten-400/10 transition-all duration-300 hover:-translate-y-1">
+          <i data-lucide="grid-3x3" class="w-5 h-5"></i>
+          Lihat Semua Destinasi
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BUDAYA ========== -->
+  <section id="budaya" class="py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#F4F4F5] via-klaten-50 to-[#F4F4F5]"></div>
+    <div class="max-w-[1500px] mx-auto px-4 md:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: Content -->
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 liquid-glass-color rounded-full px-5 py-2 mb-6">
+            <i data-lucide="theater" class="w-4 h-4 text-klaten-600"></i>
+            <span class="text-xs font-bold tracking-widest uppercase text-klaten-700">Warisan Budaya</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+            Jejak <span class="text-klaten-400">Peradaban</span> Nusantara
+          </h2>
+          <p class="text-lg text-[#525252] mb-8 leading-relaxed">Klaten menjadi saksi bisu perpaduan budaya Hindu-Buddha yang harmonis. Candi-candi megah dan tradisi yang masih hidup menjadi bukti keagungan masa lalu.</p>
+
+          <!-- Culture Cards -->
+          <div class="space-y-4">
+            <div class="liquid-glass rounded-2xl p-5 flex items-start gap-4 card-hover cursor-pointer" onclick="showToast('Detail Candi Plaosan Lor')">
+              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-klaten-400 to-klaten-600 flex items-center justify-center shrink-0">
+                <i data-lucide="landmark" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-klaten-700 mb-1">Candi Plaosan Lor</h4>
+                <p class="text-sm text-[#525252]">Kompleks candi kembar unik perpaduan Hindu-Buddha, relief indah penuh cerita</p>
+              </div>
+              <i data-lucide="chevron-right" class="w-5 h-5 text-klaten-400 shrink-0 mt-1"></i>
+            </div>
+
+            <div class="liquid-glass rounded-2xl p-5 flex items-start gap-4 card-hover cursor-pointer" onclick="showToast('Detail Tradisi Nyadran')">
+              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-gold-400 to-gold-500 flex items-center justify-center shrink-0">
+                <i data-lucide="flame" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-klaten-700 mb-1">Tradisi Nyadran</h4>
+                <p class="text-sm text-[#525252]">Ritual penuh makna menjelang Ramadhan, ziarah dan doa bersama keluarga</p>
+              </div>
+              <i data-lucide="chevron-right" class="w-5 h-5 text-klaten-400 shrink-0 mt-1"></i>
+            </div>
+
+            <div class="liquid-glass rounded-2xl p-5 flex items-start gap-4 card-hover cursor-pointer" onclick="showToast('Detail Batik Klaten')">
+              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-klaten-300 to-klaten-500 flex items-center justify-center shrink-0">
+                <i data-lucide="palette" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-klaten-700 mb-1">Batik Klaten</h4>
+                <p class="text-sm text-[#525252]">Motif batik khas dengan filosofi mendalam, warisan nenek moyang yang terjaga</p>
+              </div>
+              <i data-lucide="chevron-right" class="w-5 h-5 text-klaten-400 shrink-0 mt-1"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Image Collage -->
+        <div class="relative reveal" style="transition-delay:0.2s">
+          <div class="relative">
+            <img src="budaya.png" alt="Budaya Klaten" class="w-full rounded-3xl shadow-2xl object-cover aspect-[4/5]">
+            <div class="absolute -bottom-6 -left-6 liquid-glass-strong rounded-2xl p-5 animate-float max-w-[260px]">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-klaten-400 flex items-center justify-center">
+                  <i data-lucide="calendar-days" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-[#525252]">Estimasi Sejak</p>
+                  <p class="font-bold text-klaten-700">Abad ke-8 M</p>
+                </div>
+              </div>
+              <p class="text-xs text-[#525252]">Warisan budaya lebih dari 1.200 tahun</p>
+            </div>
+            <div class="absolute -top-4 -right-4 liquid-glass rounded-2xl p-4 animate-float-reverse">
+              <div class="flex items-center gap-2">
+                <i data-lucide="award" class="w-5 h-5 text-gold-500"></i>
+                <span class="text-sm font-bold text-klaten-700">UNESCO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== KULINER ========== -->
+  <section id="kuliner" class="py-20 md:py-28 relative">
+    <div class="max-w-[1500px] mx-auto px-4 md:px-8">
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 liquid-glass-color rounded-full px-5 py-2 mb-6">
+          <i data-lucide="chef-hat" class="w-4 h-4 text-klaten-600"></i>
+          <span class="text-xs font-bold tracking-widest uppercase text-klaten-700">Kuliner Khas</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          Cita Rasa <span class="text-klaten-400">Klaten</span>
+        </h2>
+        <p class="text-[#525252] text-lg max-w-2xl mx-auto">Setiap gigitan menyimpan cerita — dari warisan rasa hingga resep turun-temurun</p>
+      </div>
+
+      <!-- Food Carousel -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="liquid-glass rounded-3xl overflow-hidden card-hover reveal group cursor-pointer" onclick="showToast('Resep Sate Klaten')">
+          <div class="relative aspect-square overflow-hidden">
+            <img src="sate.png" alt="Sate Klaten" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="liquid-glass text-xs font-bold px-3 py-1 rounded-full text-klaten-700">🔥 Terpopuler</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-lg text-klaten-700 mb-1">Sate Klaten</h4>
+            <p class="text-sm text-[#525252] mb-3">Sate ayam bumbu kacang khas dengan irisan cabai rawit dan lontong</p>
+            <div class="flex items-center gap-2">
+              <i data-lucide="flame" class="w-4 h-4 text-orange-400"></i>
+              <span class="text-xs font-semibold text-[#525252]">Pedas Sedang</span>
+              <span class="text-[#525252]/30">•</span>
+              <i data-lucide="banknote" class="w-4 h-4 text-klaten-400"></i>
+              <span class="text-xs font-semibold text-[#525252]">Rp 20K</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-3xl overflow-hidden card-hover reveal group cursor-pointer" onclick="showToast('Resep Nasi Gudhangan')" style="transition-delay:0.1s">
+          <div class="relative aspect-square overflow-hidden">
+            <img src="nasi.jpg" alt="Nasi Gudhangan" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-lg text-klaten-700 mb-1">Nasi Gudhangan</h4>
+            <p class="text-sm text-[#525252] mb-3">Nasi santan dengan lauk sayur dan sambal kelapa tradisional</p>
+            <div class="flex items-center gap-2">
+              <i data-lucide="leaf" class="w-4 h-4 text-klaten-400"></i>
+              <span class="text-xs font-semibold text-[#525252]">Tradisional</span>
+              <span class="text-[#525252]/30">•</span>
+              <i data-lucide="banknote" class="w-4 h-4 text-klaten-400"></i>
+              <span class="text-xs font-semibold text-[#525252]">Rp 15K</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-3xl overflow-hidden card-hover reveal group cursor-pointer" onclick="showToast('Resep Carang Gesing')" style="transition-delay:0.2s">
+          <div class="relative aspect-square overflow-hidden">
+            <img src="gesing.jpg" alt="Carang Gesing" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="liquid-glass text-xs font-bold px-3 py-1 rounded-full text-klaten-700">🍯 Dessert</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-lg text-klaten-700 mb-1">Carang Gesing</h4>
+            <p class="text-sm text-[#525252] mb-3">Jajanan tradisional dari kelapa parut dan gula merah, manis legit</p>
+            <div class="flex items-center gap-2">
+              <i data-lucide="candy" class="w-4 h-4 text-pink-400"></i>
+              <span class="text-xs font-semibold text-[#525252]">Manis</span>
+              <span class="text-[#525252]/30">•</span>
+              <i data-lucide="banknote" class="w-4 h-4 text-klaten-400"></i>
+              <span class="text-xs font-semibold text-[#525252]">Rp 5K</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-3xl overflow-hidden card-hover reveal group cursor-pointer" onclick="showToast('Resep Es Podeng')" style="transition-delay:0.3s">
+          <div class="relative aspect-square overflow-hidden">
+            <img src="podeng.jpg" alt="Es Podeng" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="liquid-glass text-xs font-bold px-3 py-1 rounded-full text-klaten-700">🧊 Minuman</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-lg text-klaten-700 mb-1">Es Podeng Klaten</h4>
+            <p class="text-sm text-[#525252] mb-3">Minuman segar campuran durian, alpukat, dan sirup gula merah</p>
+            <div class="flex items-center gap-2">
+              <i data-lucide="droplets" class="w-4 h-4 text-blue-400"></i>
+              <span class="text-xs font-semibold text-[#525252]">Segar</span>
+              <span class="text-[#525252]/30">•</span>
+              <i data-lucide="banknote" class="w-4 h-4 text-klaten-400"></i>
+              <span class="text-xs font-semibold text-[#525252]">Rp 10K</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALERI ========== -->
+  <section id="galeri" class="py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#F4F4F5] via-klaten-50 to-[#F4F4F5]"></div>
+    <div class="max-w-[1500px] mx-auto px-4 md:px-8 relative z-10">
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 liquid-glass-color rounded-full px-5 py-2 mb-6">
+          <i data-lucide="camera" class="w-4 h-4 text-klaten-600"></i>
+          <span class="text-xs font-bold tracking-widest uppercase text-klaten-700">Galeri Foto</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          Momen <span class="text-klaten-400">Indah</span> Klaten
+        </h2>
+      </div>
+
+      <!-- Masonry Gallery -->
+      <div class="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+        <div class="break-inside-avoid reveal cursor-pointer" onclick="openLightbox(this)">
+          <div class="liquid-glass rounded-2xl overflow-hidden card-hover">
+            <img src="album1.jpg" alt="Gallery" class="w-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+        </div>
+        <div class="break-inside-avoid reveal cursor-pointer" onclick="openLightbox(this)" style="transition-delay:0.05s">
+          <div class="liquid-glass rounded-2xl overflow-hidden card-hover">
+            <img src="album2.jpg" alt="Gallery" class="w-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+        </div>
+        <div class="break-inside-avoid reveal cursor-pointer" onclick="openLightbox(this)" style="transition-delay:0.1s">
+          <div class="liquid-glass rounded-2xl overflow-hidden card-hover">
+            <img src="album3.jpg" alt="Gallery" class="w-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+        </div>
+        <div class="break-inside-avoid reveal cursor-pointer" onclick="openLightbox(this)" style="transition-delay:0.15s">
+          <div class="liquid-glass rounded-2xl overflow-hidden card-hover">
+            <img src="album4.jpg" alt="Gallery" class="w-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+        </div>
+        <div class="break-inside-avoid reveal cursor-pointer" onclick="openLightbox(this)" style="transition-delay:0.2s">
+          <div class="liquid-glass rounded-2xl overflow-hidden card-hover">
+            <img src="album5.jpg" alt="Gallery" class="w-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+        </div>
+        <div class="break-inside-avoid reveal cursor-pointer" onclick="openLightbox(this)" style="transition-delay:0.25s">
+          <div class="liquid-glass rounded-2xl overflow-hidden card-hover">
+            <img src="album6.jpg" alt="Gallery" class="w-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+        </div>
+        <div class="break-inside-avoid reveal cursor-pointer" onclick="openLightbox(this)" style="transition-delay:0.3s">
+          <div class="liquid-glass rounded-2xl overflow-hidden card-hover">
+            <img src="album 7.jpg" alt="Gallery" class="w-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+        </div>
+        <div class="break-inside-avoid reveal cursor-pointer" onclick="openLightbox(this)" style="transition-delay:0.35s">
+          <div class="liquid-glass rounded-2xl overflow-hidden card-hover">
+            <img src="album8.jpg" alt="Gallery" class="w-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="absolute top-6 right-6 liquid-glass rounded-full p-3 z-10">
+      <i data-lucide="x" class="w-6 h-6 text-white"></i>
+    </button>
+    <img id="lightboxImg" src="" alt="" class="max-w-[90vw] max-h-[85vh] object-contain rounded-2xl shadow-2xl">
+  </div>
+
+  <!-- ========== ACARA ========== -->
+  <section id="acara" class="py-20 md:py-28 relative">
+    <div class="max-w-[1500px] mx-auto px-4 md:px-8">
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 liquid-glass-color rounded-full px-5 py-2 mb-6">
+          <i data-lucide="calendar-heart" class="w-4 h-4 text-klaten-600"></i>
+          <span class="text-xs font-bold tracking-widest uppercase text-klaten-700">Acara & Festival</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          Festival <span class="text-klaten-400">Meriah</span> Klaten
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Event 1 -->
+        <div class="liquid-glass rounded-3xl overflow-hidden card-hover reveal group">
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img src="festival.jpg" alt="Ramayana Ballet" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <div class="liquid-glass rounded-xl px-3 py-2 inline-flex items-center gap-2">
+                <i data-lucide="calendar" class="w-4 h-4 text-klaten-400"></i>
+                <span class="text-sm font-bold text-white">Setiap Bulan Purnama</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs px-2 py-1 rounded-full bg-klaten-400/10 text-klaten-700 font-semibold">Budaya</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-gold-400/10 text-gold-500 font-semibold">Premium</span>
+            </div>
+            <h4 class="font-bold text-lg text-klaten-700 mb-2">Sendratari Ramayana</h4>
+            <p class="text-sm text-[#525252] mb-4">Pertunjukan tari epik di panggung terbuka dengan latar Candi Prambanan yang menakjubkan.</p>
+            <button onclick="showToast('Tiket Sendratari Ramayana dipesan!')" class="w-full py-3 rounded-xl bg-gradient-to-r from-klaten-400 to-klaten-600 text-white font-semibold text-sm hover:shadow-lg transition-all">
+              Pesan Tiket
+            </button>
+          </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="liquid-glass rounded-3xl overflow-hidden card-hover reveal group" style="transition-delay:0.1s">
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img src="makan festival.jpg" alt="Food Festival" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <div class="liquid-glass rounded-xl px-3 py-2 inline-flex items-center gap-2">
+                <i data-lucide="calendar" class="w-4 h-4 text-klaten-400"></i>
+                <span class="text-sm font-bold text-white">Agustus 2025</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs px-2 py-1 rounded-full bg-orange-400/10 text-orange-600 font-semibold">Kuliner</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-klaten-400/10 text-klaten-700 font-semibold">Gratis</span>
+            </div>
+            <h4 class="font-bold text-lg text-klaten-700 mb-2">Klaten Food Festival</h4>
+            <p class="text-sm text-[#525252] mb-4">Festival kuliner tahunan dengan ratusan stand makanan khas Klaten dan Jawa Tengah.</p>
+            <button onclick="showToast('Pengingat Klaten Food Festival disimpan!')" class="w-full py-3 rounded-xl liquid-glass text-klaten-700 font-semibold text-sm hover:bg-klaten-400/10 transition-all">
+              Simpan Pengingat
+            </button>
+          </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="liquid-glass rounded-3xl overflow-hidden card-hover reveal group" style="transition-delay:0.2s">
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img src="waisakk.jpg" alt="Waisak" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <div class="liquid-glass rounded-xl px-3 py-2 inline-flex items-center gap-2">
+                <i data-lucide="calendar" class="w-4 h-4 text-klaten-400"></i>
+                <span class="text-sm font-bold text-white">Mei 2025</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs px-2 py-1 rounded-full bg-purple-400/10 text-purple-600 font-semibold">Spiritual</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-gold-400/10 text-gold-500 font-semibold">Internasional</span>
+            </div>
+            <h4 class="font-bold text-lg text-klaten-700 mb-2">Perayaan Waisak</h4>
+            <p class="text-sm text-[#525252] mb-4">Prosesi suci Waisak dari Candi Mendut ke Candi Borobudur, melalui Candi Sewu Klaten.</p>
+            <button onclick="showToast('Info Perayaan Waisak dikirim ke email!')" class="w-full py-3 rounded-xl liquid-glass text-klaten-700 font-semibold text-sm hover:bg-klaten-400/10 transition-all">
+              Info Selengkapnya
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#F4F4F5] via-klaten-50 to-[#F4F4F5]"></div>
+    <div class="max-w-[1500px] mx-auto px-4 md:px-8 relative z-10">
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 liquid-glass-color rounded-full px-5 py-2 mb-6">
+          <i data-lucide="message-circle-heart" class="w-4 h-4 text-klaten-600"></i>
+          <span class="text-xs font-bold tracking-widest uppercase text-klaten-700">Testimoni</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          Kata <span class="text-klaten-400">Mereka</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="liquid-glass rounded-3xl p-8 card-hover reveal">
+          <div class="flex items-center gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+          </div>
+          <p class="text-[#404040] mb-6 leading-relaxed">"Umbul Ponggok luar biasa! Airnya jernih sekali, bisa snorkeling dan lihat ikan-ikan. Anak-anak sangat senang. Pasti akan kembali!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-klaten-300 to-klaten-500 flex items-center justify-center">
+              <span class="text-white font-bold">RA</span>
+            </div>
+            <div>
+              <p class="font-semibold text-klaten-700">Rina Anggraini</p>
+              <p class="text-sm text-[#525252]">Jakarta</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-3xl p-8 card-hover reveal" style="transition-delay:0.1s">
+          <div class="flex items-center gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+          </div>
+          <p class="text-[#404040] mb-6 leading-relaxed">"Candi Prambanan di malam hari saat Sendratari Ramayana adalah pengalaman yang tak terlupakan. Klaten memang kaya budaya!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-500 flex items-center justify-center">
+              <span class="text-white font-bold">BM</span>
+            </div>
+            <div>
+              <p class="font-semibold text-klaten-700">Budi Manunggal</p>
+              <p class="text-sm text-[#525252]">Surabaya</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-3xl p-8 card-hover reveal" style="transition-delay:0.2s">
+          <div class="flex items-center gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-gold-400"></i>
+          </div>
+          <p class="text-[#404040] mb-6 leading-relaxed">"Sate Klaten-nya enak banget! Bumbu kacangnya beda dari yang lain. Harga juga sangat terjangkau. Recommended!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-klaten-400 to-klaten-600 flex items-center justify-center">
+              <span class="text-white font-bold">DS</span>
+            </div>
+            <div>
+              <p class="font-semibold text-klaten-700">Dewi Sartika</p>
+              <p class="text-sm text-[#525252]">Semarang</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TIPS TRAVEL ========== -->
+  <section id="tips" class="py-20 md:py-28 relative">
+    <div class="max-w-[1500px] mx-auto px-4 md:px-8">
+      <div class="grid lg:grid-cols-2 gap-16">
+        <!-- Left: Tips Accordion -->
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 liquid-glass-color rounded-full px-5 py-2 mb-6">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-klaten-600"></i>
+            <span class="text-xs font-bold tracking-widest uppercase text-klaten-700">Tips Perjalanan</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-8">
+            Persiapan <span class="text-klaten-400">Liburan</span>
+          </h2>
+
+          <div class="space-y-3">
+            <div class="liquid-glass rounded-2xl overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full p-5 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-klaten-400/10 flex items-center justify-center shrink-0">
+                    <i data-lucide="clock" class="w-5 h-5 text-klaten-400"></i>
+                  </div>
+                  <span class="font-semibold text-klaten-700">Waktu Terbaik Berkunjung</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-klaten-400 transition-transform duration-300 accordion-arrow"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="px-5 pb-5 text-sm text-[#525252] leading-relaxed">
+                  Musim kemarau (April-Oktober) adalah waktu ideal. Suhu nyaman 24-32°C. Hindari musim hujan (Nov-Maret) untuk wisata outdoor. Pagi hari (06:00-09:00) adalah golden hour terbaik.
+                </div>
+              </div>
+            </div>
+
+            <div class="liquid-glass rounded-2xl overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full p-5 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-gold-400/10 flex items-center justify-center shrink-0">
+                    <i data-lucide="car" class="w-5 h-5 text-gold-500"></i>
+                  </div>
+                  <span class="font-semibold text-klaten-700">Transportasi</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-klaten-400 transition-transform duration-300 accordion-arrow"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="px-5 pb-5 text-sm text-[#525252] leading-relaxed">
+                  Dari Yogyakarta: 30 menit naik kereta atau mobil. Dari Solo: 25 menit. Dari Semarang: 1.5 jam via tol. Di dalam kota, sewa motor atau ojek online paling praktis.
+                </div>
+              </div>
+            </div>
+
+            <div class="liquid-glass rounded-2xl overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full p-5 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-blue-400/10 flex items-center justify-center shrink-0">
+                    <i data-lucide="banknote" class="w-5 h-5 text-blue-500"></i>
+                  </div>
+                  <span class="font-semibold text-klaten-700">Estimasi Budget</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-klaten-400 transition-transform duration-300 accordion-arrow"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="px-5 pb-5 text-sm text-[#525252] leading-relaxed">
+                  Budget hemat: Rp 200K-300K/hari (termasuk transport, makan, tiket masuk). Budget menengah: Rp 500K-800K/hari (penginapan + tour guide). Premium: Rp 1.5Jt+/hari (resort + private tour).
+                </div>
+              </div>
+            </div>
+
+            <div class="liquid-glass rounded-2xl overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full p-5 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-red-400/10 flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-red-500"></i>
+                  </div>
+                  <span class="font-semibold text-klaten-700">Hal yang Perlu Diperhatikan</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-klaten-400 transition-transform duration-300 accordion-arrow"></i>
+              </button>
+              <div class="accordion-content">
+                <div class="px-5 pb-5 text-sm text-[#525252] leading-relaxed">
+                  Bawa pakaian sopan untuk mengunjungi candi dan tempat ibadah. Gunakan sunscreen dan topi. Bawa uang tunai karena tidak semua tempat terima QRIS. Jaga kebersihan dan hormati adat setempat.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Weather & Map -->
+        <div class="space-y-8 reveal" style="transition-delay:0.2s">
+          <!-- Weather Widget -->
+          <div class="liquid-glass rounded-3xl p-8">
+            <h4 class="font-bold text-lg text-klaten-700 mb-6 flex items-center gap-2">
+              <i data-lucide="cloud-sun" class="w-5 h-5"></i>
+              Cuaca Klaten Hari Ini
+            </h4>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <p class="text-5xl font-bold text-klaten-700">28°C</p>
+                <p class="text-[#525252] mt-1">Berawan Sebagian</p>
+              </div>
+              <div class="text-7xl">⛅</div>
+            </div>
+            <div class="grid grid-cols-4 gap-4">
+              <div class="text-center liquid-glass rounded-xl p-3">
+                <i data-lucide="droplets" class="w-4 h-4 text-blue-400 mx-auto mb-1"></i>
+                <p class="text-xs text-[#525252]">Kelembapan</p>
+                <p class="font-bold text-sm text-klaten-700">72%</p>
+              </div>
+              <div class="text-center liquid-glass rounded-xl p-3">
+                <i data-lucide="wind" class="w-4 h-4 text-teal-400 mx-auto mb-1"></i>
+                <p class="text-xs text-[#525252]">Angin</p>
+                <p class="font-bold text-sm text-klaten-700">12 km/h</p>
+              </div>
+              <div class="text-center liquid-glass rounded-xl p-3">
+                <i data-lucide="eye" class="w-4 h-4 text-purple-400 mx-auto mb-1"></i>
+                <p class="text-xs text-[#525252]">Visibilitas</p>
+                <p class="font-bold text-sm text-klaten-700">10 km</p>
+              </div>
+              <div class="text-center liquid-glass rounded-xl p-3">
+                <i data-lucide="umbrella" class="w-4 h-4 text-indigo-400 mx-auto mb-1"></i>
+                <p class="text-xs text-[#525252]">Hujan</p>
+                <p class="font-bold text-sm text-klaten-700">20%</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Map -->
+          <div class="liquid-glass rounded-3xl p-8">
+            <h4 class="font-bold text-lg text-klaten-700 mb-4 flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+              Lokasi Strategis
+            </h4>
+            <div class="rounded-2xl overflow-hidden mb-4 bg-klaten-100 aspect-[16/9] flex items-center justify-center relative">
+              <img src="https://picsum.photos/seed/klaten-map-view/800/450.jpg" alt="Map" class="w-full h-full object-cover opacity-60">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="animate-pulse-glow liquid-glass rounded-full p-4">
+                  <i data-lucide="map-pin" class="w-8 h-8 text-klaten-500"></i>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="liquid-glass rounded-xl p-3 text-center">
+                <p class="text-xs text-[#525252]">Dari Yogyakarta</p>
+                <p class="font-bold text-klaten-700">~30 mnt</p>
+              </div>
+              <div class="liquid-glass rounded-xl p-3 text-center">
+                <p class="text-xs text-[#525252]">Dari Solo</p>
+                <p class="font-bold text-klaten-700">~25 mnt</p>
+              </div>
+              <div class="liquid-glass rounded-xl p-3 text-center">
+                <p class="text-xs text-[#525252]">Dari Semarang</p>
+                <p class="font-bold text-klaten-700">~1.5 jam</p>
+              </div>
+              <div class="liquid-glass rounded-xl p-3 text-center">
+                <p class="text-xs text-[#525252]">Bandara Terdekat</p>
+                <p class="font-bold text-klaten-700">Adi S.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NEWSLETTER ========== -->
+  <section class="py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://picsum.photos/seed/klaten-green-panorama/1920/600.jpg" alt="" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-klaten-900/90 to-klaten-700/80"></div>
+    </div>
+    <div class="max-w-[1500px] mx-auto px-4 md:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <div class="inline-flex items-center gap-2 liquid-glass rounded-full px-5 py-2 mb-6">
+          <i data-lucide="mail" class="w-4 h-4 text-white/70"></i>
+          <span class="text-xs font-bold tracking-widest uppercase text-white/80">Newsletter</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">
+          Jangan Lewatkan <span class="text-gold-400">Update</span> Terbaru
+        </h2>
+        <p class="text-lg text-white/70 mb-10">Dapatkan info destinasi terbaru, promo, dan tips liburan langsung di inbox Anda</p>
+
+        <div class="liquid-glass rounded-2xl p-2 flex flex-col sm:flex-row gap-2 max-w-lg mx-auto">
+          <input type="email" id="emailInput" placeholder="Alamat email Anda..." class="flex-1 bg-transparent px-5 py-3 rounded-xl text-white placeholder:text-white/50 outline-none text-sm">
+          <button onclick="handleSubscribe()" class="bg-gradient-to-r from-klaten-400 to-klaten-600 text-white font-semibold px-8 py-3 rounded-xl hover:shadow-lg transition-all text-sm whitespace-nowrap">
+            Berlangganan
+          </button>
+        </div>
+        <p class="text-xs text-white/50 mt-4">Gratis, tanpa spam. Berhenti kapan saja.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="py-16 bg-klaten-900 text-white/80 relative">
+    <div class="max-w-[1500px] mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-klaten-400 to-klaten-600 flex items-center justify-center">
+              <i data-lucide="mountain" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <span class="font-bold text-lg text-white">Visit</span>
+              <span class="font-bold text-lg text-gold-400">Klaten</span>
+            </div>
+          </div>
+          <p class="text-sm text-white/60 leading-relaxed mb-6">Portal resmi wisata Kabupaten Klaten. Temukan pesona alam, budaya, dan kuliner Jawa Tengah.</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-klaten-400/30 transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-klaten-400/30 transition-colors">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-klaten-400/30 transition-colors">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-klaten-400/30 transition-colors">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-bold text-white mb-6">Jelajahi</h4>
+          <ul class="space-y-3">
+            <li><a href="#destinasi" class="text-sm text-white/60 hover:text-klaten-400 transition-colors">Destinasi Wisata</a></li>
+            <li><a href="#budaya" class="text-sm text-white/60 hover:text-klaten-400 transition-colors">Warisan Budaya</a></li>
+            <li><a href="#kuliner" class="text-sm text-white/60 hover:text-klaten-400 transition-colors">Kuliner Khas</a></li>
+            <li><a href="#galeri" class="text-sm text-white/60 hover:text-klaten-400 transition-colors">Galeri Foto</a></li>
+            <li><a href="#acara" class="text-sm text-white/60 hover:text-klaten-400 transition-colors">Acara & Festival</a></li>
+          </ul>
+        </div>
+
+        <!-- Information -->
+        <div>
+          <h4 class="font-bold text-white mb-6">Informasi</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-white/60 hover:text-klaten-400 transition-colors">Tentang Klaten</a></li>
+            <li><a href="#tips" class="text-sm text-white/60 hover:text-klaten-400 transition-colors">Tips Perjalanan</a></li>
+            <li><a href="#" class="text-sm text-white/60 hover:text-klaten-400 transition-colors">Peta Wisata</a></li>
+            <li><a href="#" class="text-sm text-white/60 hover:text-klaten-400 transition-colors">Akomodasi</a></li>
+            <li><a href="#" class="text-sm text-white/60 hover:text-klaten-400 transition-colors">Transportasi</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-bold text-white mb-6">Hubungi Kami</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-klaten-400 shrink-0 mt-1"></i>
+              <span class="text-sm text-white/60">Jl. Merapi No. 10, Klaten Utara, Kab. Klaten, Jawa Tengah 57411</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="phone" class="w-4 h-4 text-klaten-400 shrink-0"></i>
+              <span class="text-sm text-white/60">(0272) 321506</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="mail" class="w-4 h-4 text-klaten-400 shrink-0"></i>
+              <span class="text-sm text-white/60">info@visitklaten.id</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-white/40">© 2025 Visit Klaten. Kabupaten Klaten, Jawa Tengah.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-sm text-white/40 hover:text-white/70 transition-colors">Kebijakan Privasi</a>
+          <a href="#" class="text-sm text-white/40 hover:text-white/70 transition-colors">Syarat & Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-8 right-8 z-[9999] w-14 h-14 rounded-2xl bg-gradient-to-br from-klaten-400 to-klaten-600 text-white flex items-center justify-center shadow-xl opacity-0 translate-y-10 transition-all duration-500 hover:scale-110 hover:shadow-2xl">
+    <i data-lucide="arrow-up" class="w-6 h-6"></i>
+  </button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <div class="liquid-glass-strong rounded-2xl px-6 py-4 flex items-center gap-3 shadow-2xl">
+      <div class="w-8 h-8 rounded-full bg-klaten-400/20 flex items-center justify-center">
+        <i data-lucide="check" class="w-4 h-4 text-klaten-600"></i>
+      </div>
+      <span class="text-sm font-semibold text-klaten-700" id="toastMsg">Success!</span>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="lightbox" id="videoModal" onclick="closeVideo()">
+    <div class="liquid-glass-strong rounded-3xl p-6 max-w-4xl mx-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">🎬 Video Wisata Klaten</h3>
+        <button onclick="closeVideo()" class="w-10 h-10 rounded-xl liquid-glass flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5 text-white"></i>
+        </button>
+      </div>
+      <div class="aspect-video bg-black rounded-2xl flex items-center justify-center">
+        <div class="text-center">
+          <div class="w-20 h-20 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4 cursor-pointer hover:bg-white/20 transition-colors" onclick="event.stopPropagation()">
+            <i data-lucide="play" class="w-8 h-8 text-white ml-1"></i>
+          </div>
+          <p class="text-white/60 text-sm">Video promosi wisata Klaten</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Init Lucide Icons
+    lucide.createIcons();
+
+    // ===== Reading Progress Bar =====
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+
+    // ===== Navbar Scroll Effect =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('py-0');
+      } else {
+        navbar.classList.remove('py-0');
+      }
+    });
+
+    // ===== Back to Top =====
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTop.classList.remove('opacity-0', 'translate-y-10');
+        backToTop.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        backToTop.classList.add('opacity-0', 'translate-y-10');
+        backToTop.classList.remove('opacity-100', 'translate-y-0');
+      }
+    });
+
+    // ===== Reveal on Scroll =====
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ===== Counter Animation =====
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = +entry.target.getAttribute('data-target');
+          let current = 0;
+          const increment = target / 60;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            entry.target.textContent = Math.floor(current) + '+';
+          }, 30);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    // ===== Destination Filter =====
+    function filterDest(cat) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active-filter');
+        btn.style.background = '';
+        btn.style.color = '';
+      });
+      const activeBtn = document.querySelector(`.filter-btn[data-cat="${cat}"]`);
+      activeBtn.classList.add('active-filter');
+      activeBtn.style.background = 'linear-gradient(135deg, #64906E, #4a6e50)';
+      activeBtn.style.color = 'white';
+
+      document.querySelectorAll('.dest-card').forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (cat === 'all' || cardCat === cat) {
+          card.style.display = '';
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            card.style.transition = 'all 0.5s cubic-bezier(0.16,1,0.3,1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, 50);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.95)';
+          setTimeout(() => { card.style.display = 'none'; }, 300);
+        }
+      });
+    }
+    // Init filter
+    filterDest('all');
+
+    // ===== Accordion =====
+    function toggleAccordion(btn) {
+      const content = btn.nextElementSibling;
+      const arrow = btn.querySelector('.accordion-arrow');
+      const isOpen = content.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+      document.querySelectorAll('.accordion-arrow').forEach(a => a.style.transform = 'rotate(0deg)');
+
+      if (!isOpen) {
+        content.classList.add('open');
+        arrow.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // ===== Toast =====
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ===== Search =====
+    function openSearch() {
+      document.getElementById('searchModal').classList.add('show');
+      setTimeout(() => document.getElementById('searchInput').focus(), 100);
+    }
+    function closeSearch() {
+      document.getElementById('searchModal').classList.remove('show');
+    }
+    document.getElementById('searchInput').addEventListener('input', handleSearch);
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const results = document.getElementById('searchResults');
+      if (q.length < 2) {
+        results.innerHTML = '<p class="text-sm text-[#525252] py-4 text-center">Ketik untuk mulai mencari...</p>';
+        return;
+      }
+      const items = [
+        { name: 'Umbul Ponggok', cat: 'Wisata Air', icon: '🌊' },
+        { name: 'Candi Prambanan', cat: 'Sejarah', icon: '🏛️' },
+        { name: 'Umbul Manten', cat: 'Wisata Air', icon: '🌊' },
+        { name: 'Candi Sewu', cat: 'Sejarah', icon: '🏛️' },
+        { name: 'Bukit Srowolan', cat: 'Alam', icon: '🌿' },
+        { name: 'Desa Wisata Batur', cat: 'Desa Wisata', icon: '🏡' },
+        { name: 'Candi Plaosan Lor', cat: 'Sejarah', icon: '🏛️' },
+        { name: 'Sate Klaten', cat: 'Kuliner', icon: '🍜' },
+        { name: 'Nasi Gudhangan', cat: 'Kuliner', icon: '🍜' },
+        { name: 'Carang Gesing', cat: 'Kuliner', icon: '🍯' },
+        { name: 'Es Podeng', cat: 'Kuliner', icon: '🧊' },
+        { name: 'Sendratari Ramayana', cat: 'Acara', icon: '🎭' },
+      ];
+      const filtered = items.filter(i => i.name.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q));
+      if (filtered.length === 0) {
+        results.innerHTML = '<p class="text-sm text-[#525252] py-4 text-center">Tidak ditemukan</p>';
+        return;
+      }
+      results.innerHTML = filtered.map(i => `
+        <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-klaten-400/10 cursor-pointer transition-colors" onclick="showToast('Membuka: ${i.name}');closeSearch()">
+          <span class="text-xl">${i.icon}</span>
+          <div>
+            <p class="font-semibold text-sm text-klaten-700">${i.name}</p>
+            <p class="text-xs text-[#525252]">${i.cat}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ===== Mobile Menu =====
+    function toggleMobile() {
+      document.getElementById('mobileMenu').classList.toggle('show');
+    }
+
+    // ===== Lightbox =====
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('show');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('show');
+    }
+
+    // ===== Video Modal =====
+    function openVideo() {
+      document.getElementById('videoModal').classList.add('show');
+    }
+    function closeVideo() {
+      document.getElementById('videoModal').classList.remove('show');
+    }
+
+    // ===== Dark Mode =====
+    function toggleDark() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      document.body.style.background = isDark ? '#0e1510' : '#F4F4F5';
+      document.body.style.color = isDark ? '#f0f5f1' : '#171717';
+      showToast(isDark ? 'Mode gelap aktif' : 'Mode terang aktif');
+    }
+
+    // ===== Newsletter =====
+    function handleSubscribe() {
+      const email = document.getElementById('emailInput').value;
+      if (email && email.includes('@')) {
+        showToast('Terima kasih! Anda telah berlangganan newsletter Visit Klaten.');
+        document.getElementById('emailInput').value = '';
+      } else {
+        showToast('Mohon masukkan alamat email yang valid.');
+      }
+    }
+
+    // ===== Close on Escape =====
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSearch();
+        closeLightbox();
+        closeVideo();
+        document.getElementById('mobileMenu').classList.remove('show');
+      }
+    });
+
+    // ===== Close search on outside click =====
+    document.getElementById('searchModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('searchModal')) closeSearch();
+    });
+  </script>
+
+</body>
+</html>
